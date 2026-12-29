@@ -27,20 +27,6 @@ Aplicação web para cadastrar empresas e seus responsáveis, além de acompanha
 
 Conecte-se ao MySQL por um cliente de sua preferência e execute o conteúdo de [`DatabaseScript.sql`](DatabaseScript.sql). O script cria o banco `YankeeHub` e as tabelas `Clientes`, `OrdensDeServico` e `ItensDeServico`, caso ainda não existam.
 
-O projeto usa Entity Framework Core com o provedor MySQL. As tabelas são preparadas pelo script SQL; a aplicação não cria nem altera o banco automaticamente e não requer migrations. A OS mantém a chave estrangeira obrigatória `ClienteId` para `Clientes`; o campo `Responsavel` no cadastro de clientes é opcional.
-
-#### Atualizar um banco já existente
-
-Em instalações anteriores, aplique estas alterações uma única vez antes de atualizar a aplicação. A relação `OrdensDeServico.ClienteId` com `Clientes.Id` não é alterada:
-
-```sql
-ALTER TABLE Clientes
-    CHANGE COLUMN Nome Responsavel VARCHAR(100) NULL;
-
-UPDATE OrdensDeServico
-SET Codigo = CONCAT('OS - ', Id);
-```
-
 ### **2. Configure a conexão**
 
 Na pasta do projeto, salve a connection string com .NET User Secrets. Assim, a senha fica fora dos arquivos versionados:
@@ -62,7 +48,7 @@ Abra no navegador o endereço informado pelo `dotnet run`.
 
 ## **🧾 Como funcionam as ordens de serviço**
 
-Cada ordem recebe um código gerado automaticamente no formato `OS - [id da OS]` e mantém um cliente/empresa obrigatório. O responsável no cadastro do cliente é opcional; ao criar uma OS pela tela de detalhes do cliente, esse cliente já vem selecionado e seu responsável cadastrado é exibido. A empresa aparece em destaque antes do responsável. Ordens abertas aceitam novos itens e podem ser editadas para alterar o cliente vinculado.
+Cada ordem recebe um código gerado automaticamente no formato `OS - [id da OS]` e mantém um cliente/empresa obrigatório. O responsável no cadastro do cliente é opcional; ao criar uma OS pela tela de detalhes do cliente, esse cliente já vem selecionado e seu responsável cadastrado é exibido. Ordens abertas aceitam novos itens e podem ser editadas para alterar o cliente vinculado.
 
 Ao encerrar uma ordem, o sistema registra a data e hora do fechamento e bloqueia a inclusão de itens. Ordens encerradas e não pagas podem ser reabertas; nesse caso, a data de fechamento é apagada. Ordens encerradas com pagamento pendente aparecem no painel próprio e podem ser marcadas como pagas.
 
@@ -78,7 +64,3 @@ Ao encerrar uma ordem, o sistema registra a data e hora do fechamento e bloqueia
 [`wwwroot/`](wwwroot/) | Contém os arquivos locais de CSS e JavaScript.
 [`Program.cs`](Program.cs) | Configura serviços, conexão com o banco, pipeline HTTP e rota padrão.
 
-## **🔒 Observações**
-
-- As credenciais locais são armazenadas em .NET User Secrets e não devem ser incluídas no GitHub.
-- O projeto ainda não possui autenticação. Disponibilize-o apenas em uma rede confiável até que a autenticação seja adicionada.
