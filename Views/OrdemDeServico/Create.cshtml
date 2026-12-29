@@ -1,0 +1,28 @@
+@model CriarOrdemViewModel
+@{
+    ViewData["Title"] = "Nova OS";
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">Ordem de serviço</p><h1>Criar OS</h1></div>
+    <a class="text-link" asp-controller="Home" asp-action="Index">Voltar às OS abertas</a>
+</section>
+
+<form asp-action="Create" method="post" class="form-panel">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="ClienteId">Cliente <span class="required">*</span></label>
+    <select asp-for="ClienteId" asp-items="Model.Clientes">
+        <option value="0">Selecione uma empresa/cliente</option>
+    </select>
+    <span asp-validation-for="ClienteId" class="validation"></span>
+    @if (!Model.Clientes.Any())
+    {
+        <p class="helper-text">Cadastre uma empresa/cliente antes de criar uma OS.</p>
+        <a class="text-link" asp-controller="Cliente" asp-action="Create">Cadastrar cliente</a>
+    }
+    <p class="helper-text">O código da OS será gerado automaticamente ao salvar.</p>
+    <div class="form-actions">
+        <a class="button button-secondary" asp-controller="Home" asp-action="Index">Cancelar</a>
+        <button class="button" type="submit" disabled="@(!Model.Clientes.Any())">Criar OS</button>
+    </div>
+</form>

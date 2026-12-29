@@ -1,0 +1,52 @@
+@model IEnumerable<Cliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">Cadastros</p><h1>Clientes</h1></div>
+    <a class="button" asp-action="Create">+ Novo cliente</a>
+</section>
+
+<label class="search-field standalone-search">
+    <span>Pesquisar clientes</span>
+    <input type="search" data-filter-input placeholder="Responsável ou empresa" autocomplete="off" />
+</label>
+
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h2>Nenhum cliente cadastrado</h2>
+        <p>Cadastre um cliente para começar a abrir ordens de serviço.</p>
+        <a class="button" asp-action="Create">Cadastrar cliente</a>
+    </section>
+}
+else
+{
+    <div class="client-list" data-filter-list>
+        @foreach (var cliente in Model)
+        {
+            <article class="client-row" data-filter-item data-search="@($"{cliente.Responsavel} {cliente.Empresa}")">
+                <div>
+                    <h2>@(string.IsNullOrWhiteSpace(cliente.Empresa) ? "Empresa não informada" : cliente.Empresa)</h2>
+                    <p class="muted">Responsável: @(cliente.Responsavel ?? "Não informado")</p>
+                </div>
+                <div class="client-contact">
+                    @if (!string.IsNullOrWhiteSpace(cliente.Telefone))
+                    {
+                        <span>@cliente.Telefone</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(cliente.Email))
+                    {
+                        <span>@cliente.Email</span>
+                    }
+                </div>
+                <div class="card-actions">
+                    <a class="button button-small button-secondary" asp-action="Details" asp-route-id="@cliente.Id">Ver cliente</a>
+                    <a class="button button-small button-outline" asp-action="Edit" asp-route-id="@cliente.Id">Editar</a>
+                </div>
+            </article>
+        }
+        <p class="no-results" data-no-results hidden>Nenhum cliente corresponde à pesquisa.</p>
+    </div>
+}

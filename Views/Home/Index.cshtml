@@ -1,0 +1,65 @@
+@model IEnumerable<OrdemDeServico>
+@{
+    ViewData["Title"] = "OS abertas";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Painel</p>
+        <h1>Ordens abertas</h1>
+        <p class="muted">Acompanhe o que ainda está em andamento.</p>
+    </div>
+    <a class="button" asp-controller="OrdemDeServico" asp-action="Create">+ Nova OS</a>
+</section>
+
+<form class="filters" method="get" asp-controller="Home" asp-action="Index">
+    <label class="search-field">
+        <span>Pesquisar</span>
+        <input type="search" data-filter-input placeholder="Empresa, responsável ou número da OS" autocomplete="off" />
+    </label>
+    <label>
+        <span>A partir de</span>
+        <input type="date" name="de" value="@ViewData["De"]" />
+    </label>
+    <label>
+        <span>Até</span>
+        <input type="date" name="ate" value="@ViewData["Ate"]" />
+    </label>
+    <button class="button button-secondary" type="submit">Filtrar datas</button>
+</form>
+
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h2>Nenhuma OS aberta</h2>
+        <p>Quando você criar uma ordem, ela aparecerá aqui.</p>
+    </section>
+}
+else
+{
+    <div class="card-grid" data-filter-list>
+        @foreach (var ordem in Model)
+        {
+            var cliente = ordem.Cliente;
+            var busca = $"{ordem.Codigo} {cliente?.Empresa} {cliente?.Responsavel}";
+            <article class="order-card" data-filter-item data-search="@busca">
+                <div class="order-card-heading">
+                    <span class="order-code">@ordem.Codigo</span>
+                    <span class="status status-open">Em andamento</span>
+                </div>
+                <h2>@(string.IsNullOrWhiteSpace(cliente?.Empresa) ? "Empresa não informada" : cliente.Empresa)</h2>
+                <p class="muted">Responsável: @(cliente?.Responsavel ?? "Não informado")</p>
+                <p class="card-date">Aberta em @ordem.DataAbertura.ToString("dd/MM/yyyy")</p>
+                <div class="card-actions">
+                    <a class="button button-small button-secondary" asp-controller="OrdemDeServico" asp-action="Details" asp-route-id="@ordem.Id">Abrir OS</a>
+                    <a class="button button-small button-outline" asp-controller="OrdemDeServico" asp-action="Edit" asp-route-id="@ordem.Id">Editar</a>
+                    <a class="button button-small" asp-controller="OrdemDeServico" asp-action="AddItem" asp-route-id="@ordem.Id">+ Item/serviço</a>
+                    <form asp-controller="OrdemDeServico" asp-action="Close" asp-route-id="@ordem.Id" method="post" data-confirm="Encerrar esta OS? A data de fechamento será registrada agora.">
+                        <button class="button button-small button-danger" type="submit">Encerrar</button>
+                    </form>
+                </div>
+            </article>
+        }
+        <p class="no-results" data-no-results hidden>Nenhuma OS corresponde à pesquisa.</p>
+    </div>
+}

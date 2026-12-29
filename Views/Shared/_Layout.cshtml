@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - YankeeHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">YankeeHub</a>
+        <nav class="navigation" aria-label="Navegação principal">
+            <a asp-controller="Home" asp-action="Index">OS abertas</a>
+            <a asp-controller="OrdemDeServico" asp-action="Pending">Pagamentos pendentes</a>
+            <a asp-controller="Cliente" asp-action="Index">Clientes</a>
+            <a class="nav-cta" asp-controller="OrdemDeServico" asp-action="Create">Nova OS</a>
+        </nav>
+    </header>
+    <main class="page">
+        @if (TempData["Mensagem"] is string mensagem)
+        {
+            <div class="notice" role="status">@mensagem</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="footer">YankeeHub · Controle interno de ordens de serviço</footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

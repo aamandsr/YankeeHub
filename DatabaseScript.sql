@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS YankeeHub
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE YankeeHub;
+
+CREATE TABLE IF NOT EXISTS Clientes (
+    Id INT NOT NULL AUTO_INCREMENT,
+    Responsavel VARCHAR(100),
+    Empresa VARCHAR(100),
+    CPF_CNPJ VARCHAR(20),
+    Telefone VARCHAR(15),
+    Email VARCHAR(100),
+    PRIMARY KEY (Id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS OrdensDeServico (
+    Id INT NOT NULL AUTO_INCREMENT,
+    ClienteId INT NOT NULL,
+    Codigo VARCHAR(50) NOT NULL,
+    DataAbertura DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    DataFechamento DATETIME,
+    Pago BOOLEAN NOT NULL DEFAULT FALSE,
+    Concluido BOOLEAN NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (Id),
+    CONSTRAINT FK_OrdensDeServico_Clientes
+        FOREIGN KEY (ClienteId) REFERENCES Clientes(Id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ItensDeServico (
+    Id INT NOT NULL AUTO_INCREMENT,
+    OrdemDeServicoId INT NOT NULL,
+    Data DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Titulo VARCHAR(100) NOT NULL,
+    Descricao TEXT,
+    Valor DECIMAL(10, 2) NOT NULL DEFAULT 0,
+    PRIMARY KEY (Id),
+    CONSTRAINT FK_ItensDeServico_OrdensDeServico
+        FOREIGN KEY (OrdemDeServicoId) REFERENCES OrdensDeServico(Id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB; 

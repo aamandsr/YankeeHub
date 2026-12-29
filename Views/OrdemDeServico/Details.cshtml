@@ -1,0 +1,91 @@
+@model OrdemDeServico
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Codigo;
+    var total = Model.Itens.Sum(item => item.Valor);
+    var moeda = CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Ordem de serviço</p>
+        <h1>@Model.Codigo</h1>
+        <h2>@(string.IsNullOrWhiteSpace(Model.Cliente?.Empresa) ? "Empresa não informada" : Model.Cliente.Empresa)</h2>
+        <p class="muted">Responsável: @(Model.Cliente?.Responsavel ?? "Não informado")</p>
+    </div>
+    <span class="status @(Model.Concluido ? "status-closed" : "status-open")">@(Model.Concluido ? "Fechada" : "Em andamento")</span>
+</section>
+
+<section class="detail-panel">
+    <dl class="detail-grid">
+        <div><dt>Empresa</dt><dd>@(string.IsNullOrWhiteSpace(Model.Cliente?.Empresa) ? "Não informada" : Model.Cliente.Empresa)</dd></div>
+        <div>
+            <dt>Responsável</dt>
+            <dd>
+                @if (Model.Cliente != null && !string.IsNullOrWhiteSpace(Model.Cliente.Responsavel))
+                {
+                    <span>@Model.Cliente.Responsavel</span>
+                }
+                else
+                {
+                    <span>Não informado</span>
+                }
+            </dd>
+        </div>
+        <div><dt>Data de abertura</dt><dd>@Model.DataAbertura.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Data de fechamento</dt><dd>@(Model.DataFechamento?.ToString("dd/MM/yyyy HH:mm") ?? "Ainda aberta")</dd></div>
+        <div><dt>Pagamento</dt><dd>@(Model.Pago ? "Pago" : "Não pago")</dd></div>
+    </dl>
+</section>
+
+<div class="section-heading">
+    <div><p class="eyebrow">Serviços</p><h2>Itens da OS</h2></div>
+    @if (!Model.Concluido)
+    {
+        <a class="button button-small" asp-action="AddItem" asp-route-id="@Model.Id">+ Adicionar item</a>
+    }
+</div>
+@if (!Model.Itens.Any())
+{
+    <p class="empty-inline">Nenhum item/serviço adicionado.</p>
+}
+else
+{
+    <div class="item-list">
+        @foreach (var item in Model.Itens.OrderBy(item => item.Data))
+        {
+            <article class="item-row">
+                <div>
+                    <h3>@item.Titulo</h3>
+                    <p class="muted">@item.Data.ToString("dd/MM/yyyy HH:mm")</p>
+                    @if (!string.IsNullOrWhiteSpace(item.Descricao))
+                    {
+                        <p class="item-description">@item.Descricao</p>
+                    }
+                </div>
+                <strong class="item-price">@item.Valor.ToString("C", moeda)</strong>
+            </article>
+        }
+        <div class="total-row"><span>Total dos itens</span><strong>@total.ToString("C", moeda)</strong></div>
+    </div>
+}
+
+<div class="form-actions detail-actions">
+    @if (!Model.Concluido)
+    {
+        <a class="button button-secondary" asp-action="Edit" asp-route-id="@Model.Id">Editar OS</a>
+        <form asp-action="Close" asp-route-id="@Model.Id" method="post" data-confirm="Encerrar esta OS? A data de fechamento será registrada agora.">
+            <button class="button button-danger" type="submit">Encerrar OS</button>
+        </form>
+    }
+    else if (!Model.Pago)
+    {
+        <form asp-action="Reopen" asp-route-id="@Model.Id" method="post" data-confirm="Reabrir esta OS? A data de fechamento será removida.">
+            <button class="button button-secondary" type="submit">Reabrir OS</button>
+        </form>
+        <form asp-action="MarkPaid" asp-route-id="@Model.Id" method="post" data-confirm="Marcar esta OS como paga?">
+            <button class="button" type="submit">Marcar como paga</button>
+        </form>
+    }
+    <a class="button button-outline" asp-controller="Home" asp-action="Index">Voltar ao início</a>
+</div>

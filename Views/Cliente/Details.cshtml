@@ -1,0 +1,72 @@
+@model ClienteDetalhesViewModel
+@{
+    ViewData["Title"] = "Cliente";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Cadastro de responsável</p>
+        <h1>@(string.IsNullOrWhiteSpace(Model.Cliente.Empresa) ? "Empresa não informada" : Model.Cliente.Empresa)</h1>
+        <p class="muted">Responsável: @(Model.Cliente.Responsavel ?? "Não informado")</p>
+    </div>
+    <a class="button button-secondary" asp-action="Edit" asp-route-id="@Model.Cliente.Id">Editar dados</a>
+</section>
+
+<section class="detail-panel">
+    <dl class="detail-grid">
+        <div><dt>CPF/CNPJ</dt><dd>@(string.IsNullOrWhiteSpace(Model.Cliente.CPF_CNPJ) ? "—" : Model.Cliente.CPF_CNPJ)</dd></div>
+        <div><dt>Telefone</dt><dd>@(string.IsNullOrWhiteSpace(Model.Cliente.Telefone) ? "—" : Model.Cliente.Telefone)</dd></div>
+        <div><dt>E-mail</dt><dd>@(string.IsNullOrWhiteSpace(Model.Cliente.Email) ? "—" : Model.Cliente.Email)</dd></div>
+    </dl>
+</section>
+
+<div class="section-heading">
+    <div><p class="eyebrow">Histórico</p><h2>Ordens de serviço</h2></div>
+    <a class="button button-small" asp-controller="OrdemDeServico" asp-action="Create" asp-route-clienteId="@Model.Cliente.Id">+ Nova OS</a>
+</div>
+<form class="filters compact-filters" method="get" asp-action="Details">
+    <input type="hidden" name="id" value="@Model.Cliente.Id" />
+    <label class="search-field">
+        <span>Pesquisar número da OS</span>
+        <input type="search" data-filter-input placeholder="Número da OS" autocomplete="off" />
+    </label>
+    <label>
+        <span>Situação</span>
+        <select name="situacao">
+            <option value="Todas" selected="@(Model.Situacao == "Todas")">Todas</option>
+            <option value="Abertas" selected="@(Model.Situacao == "Abertas")">Abertas</option>
+            <option value="Fechadas" selected="@(Model.Situacao == "Fechadas")">Fechadas</option>
+        </select>
+    </label>
+    <label><span>A partir de</span><input type="date" name="de" value="@Model.De?.ToString("yyyy-MM-dd")" /></label>
+    <label><span>Até</span><input type="date" name="ate" value="@Model.Ate?.ToString("yyyy-MM-dd")" /></label>
+    <button class="button button-secondary" type="submit">Filtrar</button>
+</form>
+
+@if (!Model.Ordens.Any())
+{
+    <p class="empty-inline">Nenhuma OS encontrada para este filtro.</p>
+}
+else
+{
+    <div class="client-list" data-filter-list>
+        @foreach (var ordem in Model.Ordens)
+        {
+            <article class="client-row order-row" data-filter-item data-search="@ordem.Codigo">
+                <div>
+                    <span class="order-code">@ordem.Codigo</span>
+                    <p class="muted">Aberta em @ordem.DataAbertura.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="status-pair">
+                    <span class="status @(ordem.Concluido ? "status-closed" : "status-open")">@(ordem.Concluido ? "Fechada" : "Aberta")</span>
+                    @if (ordem.Concluido)
+                    {
+                        <span class="status @(ordem.Pago ? "status-paid" : "status-unpaid")">@(ordem.Pago ? "Paga" : "Não paga")</span>
+                    }
+                </div>
+                <a class="button button-small button-secondary" asp-controller="OrdemDeServico" asp-action="Details" asp-route-id="@ordem.Id">Ver OS</a>
+            </article>
+        }
+        <p class="no-results" data-no-results hidden>Nenhuma OS corresponde à pesquisa.</p>
+    </div>
+}

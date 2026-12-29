@@ -1,0 +1,36 @@
+@model AdicionarItemViewModel
+@{
+    var ordem = (OrdemDeServico)ViewBag.Ordem;
+    ViewData["Title"] = "Adicionar item";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Adicionar serviço</p>
+        <h1>@ordem.Codigo</h1>
+        <h2>@(string.IsNullOrWhiteSpace(ordem.Cliente?.Empresa) ? "Empresa não informada" : ordem.Cliente.Empresa)</h2>
+        <p class="muted">Responsável: @(ordem.Cliente?.Responsavel ?? "Não informado")</p>
+    </div>
+    <a class="text-link" asp-action="Details" asp-route-id="@ordem.Id">Voltar à OS</a>
+</section>
+
+<form asp-action="AddItem" asp-route-id="@ordem.Id" method="post" class="form-panel">
+    <input asp-for="OrdemDeServicoId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="Titulo">Título <span class="required">*</span></label>
+    <input asp-for="Titulo" maxlength="100" />
+    <span asp-validation-for="Titulo" class="validation"></span>
+
+    <label asp-for="Descricao">Descrição</label>
+    <textarea asp-for="Descricao" rows="4"></textarea>
+
+    <label asp-for="Valor">Valor (R$)</label>
+    <input asp-for="Valor" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" />
+    <span asp-validation-for="Valor" class="validation"></span>
+    <p class="helper-text">A data e hora do item são registradas automaticamente.</p>
+
+    <div class="form-actions">
+        <a class="button button-secondary" asp-action="Details" asp-route-id="@ordem.Id">Cancelar</a>
+        <button class="button" type="submit">Adicionar item</button>
+    </div>
+</form>

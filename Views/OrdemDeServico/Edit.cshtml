@@ -1,0 +1,23 @@
+@model EditarOrdemViewModel
+@{
+    ViewData["Title"] = "Editar OS";
+}
+
+<section class="page-heading">
+    <div><p class="eyebrow">Editar ordem</p><h1>@Model.Codigo</h1></div>
+    <a class="text-link" asp-action="Details" asp-route-id="@Model.Id">Voltar à OS</a>
+</section>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-panel">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>Código</label>
+    <input value="@Model.Codigo" readonly />
+    <label asp-for="ClienteId">Cliente <span class="required">*</span></label>
+    <select asp-for="ClienteId" asp-items="Model.Clientes"></select>
+    <span asp-validation-for="ClienteId" class="validation"></span>
+    <div class="form-actions">
+        <a class="button button-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancelar</a>
+        <button class="button" type="submit">Salvar alterações</button>
+    </div>
+</form>

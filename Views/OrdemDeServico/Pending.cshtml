@@ -1,0 +1,59 @@
+@model IEnumerable<OrdemDeServico>
+@{
+    ViewData["Title"] = "Pagamentos pendentes";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Financeiro interno</p>
+        <h1>Pagamentos pendentes</h1>
+        <p class="muted">OSs encerradas que ainda não foram marcadas como pagas.</p>
+    </div>
+</section>
+
+<form class="filters" method="get" asp-action="Pending">
+    <label class="search-field">
+        <span>Pesquisar</span>
+        <input type="search" data-filter-input placeholder="Empresa, responsável ou número da OS" autocomplete="off" />
+    </label>
+    <label><span>A partir de</span><input type="date" name="de" value="@ViewData["De"]" /></label>
+    <label><span>Até</span><input type="date" name="ate" value="@ViewData["Ate"]" /></label>
+    <button class="button button-secondary" type="submit">Filtrar datas</button>
+</form>
+
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h2>Nenhum pagamento pendente</h2>
+        <p>As OSs encerradas e não pagas aparecerão aqui.</p>
+    </section>
+}
+else
+{
+    <div class="card-grid" data-filter-list>
+        @foreach (var ordem in Model)
+        {
+            var cliente = ordem.Cliente;
+            var busca = $"{ordem.Codigo} {cliente?.Empresa} {cliente?.Responsavel}";
+            <article class="order-card" data-filter-item data-search="@busca">
+                <div class="order-card-heading">
+                    <span class="order-code">@ordem.Codigo</span>
+                    <span class="status status-unpaid">Não paga</span>
+                </div>
+                <h2>@(string.IsNullOrWhiteSpace(cliente?.Empresa) ? "Empresa não informada" : cliente.Empresa)</h2>
+                <p class="muted">Responsável: @(cliente?.Responsavel ?? "Não informado")</p>
+                <p class="card-date">Encerrada em @ordem.DataFechamento?.ToString("dd/MM/yyyy")</p>
+                <div class="card-actions">
+                    <a class="button button-small button-secondary" asp-action="Details" asp-route-id="@ordem.Id">Ver OS</a>
+                    <form asp-action="Reopen" asp-route-id="@ordem.Id" method="post" data-confirm="Reabrir esta OS? A data de fechamento será removida.">
+                        <button class="button button-small button-outline" type="submit">Reabrir</button>
+                    </form>
+                    <form asp-action="MarkPaid" asp-route-id="@ordem.Id" method="post" data-confirm="Marcar esta OS como paga?">
+                        <button class="button button-small" type="submit">Marcar como paga</button>
+                    </form>
+                </div>
+            </article>
+        }
+        <p class="no-results" data-no-results hidden>Nenhuma OS corresponde à pesquisa.</p>
+    </div>
+}
