@@ -9,11 +9,18 @@
 <body>
     <header class="topbar">
         <a class="brand" asp-controller="Home" asp-action="Index">YankeeHub</a>
-        <nav class="navigation" aria-label="Navegação principal">
-            <a asp-controller="Home" asp-action="Index">OS abertas</a>
-            <a asp-controller="OrdemDeServico" asp-action="Pending">Pagamentos pendentes</a>
-            <a asp-controller="Cliente" asp-action="Index">Clientes</a>
-            <a class="nav-cta" asp-controller="OrdemDeServico" asp-action="Create">Nova OS</a>
+        @{
+            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        }
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+            Menu
+        </button>
+        <nav class="navigation" id="main-navigation" aria-label="Navegação principal">
+            <a class="@(currentController == "Home" && currentAction == "Index" ? "active" : null)" aria-current="@(currentController == "Home" && currentAction == "Index" ? "page" : null)" asp-controller="Home" asp-action="Index">OS abertas</a>
+            <a class="@(currentController == "OrdemDeServico" && currentAction == "Pending" ? "active" : null)" aria-current="@(currentController == "OrdemDeServico" && currentAction == "Pending" ? "page" : null)" asp-controller="OrdemDeServico" asp-action="Pending">Pagamentos pendentes</a>
+            <a class="@(currentController == "Cliente" ? "active" : null)" aria-current="@(currentController == "Cliente" ? "page" : null)" asp-controller="Cliente" asp-action="Index">Clientes</a>
+            <a class="nav-cta @(currentController == "OrdemDeServico" && currentAction == "Create" ? "active" : null)" aria-current="@(currentController == "OrdemDeServico" && currentAction == "Create" ? "page" : null)" asp-controller="OrdemDeServico" asp-action="Create">Nova OS</a>
         </nav>
     </header>
     <main class="page">

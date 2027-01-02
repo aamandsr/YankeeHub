@@ -12,6 +12,6 @@ public class AdicionarItemViewModel
 
     public string? Descricao { get; set; }
 
-    [Range(typeof(decimal), "0", "99999999.99", ErrorMessage = "O valor deve ser zero ou maior.")]
+    [Range(0d, 99999999.99d, ErrorMessage = "O valor deve ser zero ou maior.")]
     public decimal Valor { get; set; }
 }

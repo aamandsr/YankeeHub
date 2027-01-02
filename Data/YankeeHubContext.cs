@@ -19,6 +19,10 @@ public class YankeeHubContext : DbContext
         modelBuilder.Entity<OrdemDeServico>().ToTable("OrdensDeServico");
         modelBuilder.Entity<ItemDeServico>().ToTable("ItensDeServico");
 
+        modelBuilder.Entity<Cliente>().Property(cliente => cliente.Empresa).IsRequired(false);
+        modelBuilder.Entity<Cliente>().Property(cliente => cliente.Telefone).IsRequired(false);
+        modelBuilder.Entity<Cliente>().Property(cliente => cliente.Email).IsRequired(false);
+
         modelBuilder.Entity<Cliente>()
             .HasMany(cliente => cliente.OrdensDeServico)
             .WithOne(ordem => ordem.Cliente)

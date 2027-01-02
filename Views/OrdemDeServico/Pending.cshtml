@@ -11,15 +11,18 @@
     </div>
 </section>
 
-<form class="filters" method="get" asp-action="Pending">
-    <label class="search-field">
-        <span>Pesquisar</span>
-        <input type="search" data-filter-input placeholder="Empresa, responsável ou número da OS" autocomplete="off" />
-    </label>
-    <label><span>A partir de</span><input type="date" name="de" value="@ViewData["De"]" /></label>
-    <label><span>Até</span><input type="date" name="ate" value="@ViewData["Ate"]" /></label>
-    <button class="button button-secondary" type="submit">Filtrar datas</button>
-</form>
+<details class="filter-disclosure">
+    <summary>Filtros</summary>
+    <form class="filters" method="get" asp-action="Pending">
+        <label class="search-field">
+            <span>Pesquisar</span>
+            <input type="search" data-filter-input placeholder="Empresa, responsável ou número da OS" autocomplete="off" />
+        </label>
+        <label><span>A partir de</span><input type="date" name="de" value="@ViewData["De"]" /></label>
+        <label><span>Até</span><input type="date" name="ate" value="@ViewData["Ate"]" /></label>
+        <button class="button button-secondary" type="submit">Filtrar datas</button>
+    </form>
+</details>
 
 @if (!Model.Any())
 {

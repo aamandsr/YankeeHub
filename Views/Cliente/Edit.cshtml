@@ -11,21 +11,24 @@
 <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-panel">
     <input asp-for="Id" type="hidden" />
     <div asp-validation-summary="ModelOnly" class="validation"></div>
-    <label asp-for="Responsavel">Responsável <span class="muted">(opcional)</span></label>
+
+    <label asp-for="Empresa"><span>Empresa <span class="required" aria-hidden="true">*</span></span></label>
+    <input asp-for="Empresa" autocomplete="organization" required />
+    <span asp-validation-for="Empresa" class="validation"></span>
+
+    <label asp-for="Responsavel">Responsável</label>
     <input asp-for="Responsavel" autocomplete="name" />
     <span asp-validation-for="Responsavel" class="validation"></span>
 
-    <label asp-for="Empresa">Empresa</label>
-    <input asp-for="Empresa" autocomplete="organization" />
-
-    <label asp-for="CPF_CNPJ">CPF/CNPJ <span class="muted">(opcional)</span></label>
+    <label asp-for="CPF_CNPJ">CPF/CNPJ</label>
     <input asp-for="CPF_CNPJ" />
 
-    <label asp-for="Telefone">Telefone</label>
-    <input asp-for="Telefone" type="tel" autocomplete="tel" />
+    <label asp-for="Telefone"><span>Telefone <span class="required" aria-hidden="true">*</span></span></label>
+    <input asp-for="Telefone" type="tel" autocomplete="tel" required />
+    <span asp-validation-for="Telefone" class="validation"></span>
 
-    <label asp-for="Email">E-mail</label>
-    <input asp-for="Email" type="email" autocomplete="email" />
+    <label asp-for="Email"><span>E-mail <span class="required" aria-hidden="true">*</span></span></label>
+    <input asp-for="Email" type="email" autocomplete="email" required />
     <span asp-validation-for="Email" class="validation"></span>
 
     <div class="form-actions">

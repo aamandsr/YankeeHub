@@ -61,7 +61,9 @@ a { color: inherit; }
 }
 
 .navigation a:hover { background: var(--background); color: var(--ink); }
+.navigation a.active { background: var(--soft-blue); color: var(--primary-dark); font-weight: 750; }
 .navigation .nav-cta { color: var(--primary); font-weight: 700; }
+.nav-toggle { display: none; }
 
 .page {
     width: min(1120px, calc(100% - 2rem));
@@ -138,6 +140,27 @@ h3 { margin-bottom: .3rem; font-size: 1rem; }
     border-radius: 12px;
     background: var(--surface);
 }
+
+.filter-disclosure { margin: 1.25rem 0 1.5rem; }
+.filter-disclosure > summary {
+    display: flex;
+    width: fit-content;
+    min-height: 42px;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+.filter-disclosure > summary::-webkit-details-marker { display: none; }
+.filter-disclosure > summary::before { content: "+"; color: var(--primary); font-size: 1.2rem; line-height: 1; }
+.filter-disclosure[open] > summary::before { content: "−"; }
+.filter-disclosure .filters { margin: .65rem 0 0; }
 
 .filters label, .form-panel label {
     display: grid;
@@ -239,10 +262,23 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #c9dff2; border-c
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
-    .topbar { display: block; padding: .65rem 1rem .5rem; }
-    .brand { display: inline-block; padding: .2rem 0 .45rem; }
-    .navigation { margin: 0 -1rem; padding: 0 1rem .25rem; overflow-x: auto; }
-    .navigation a { padding: .5rem .6rem; font-size: .85rem; }
+    .topbar { display: flex; flex-wrap: wrap; padding: .65rem 1rem; }
+    .brand { display: inline-block; padding: .2rem 0; }
+    .nav-toggle {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        padding: .45rem .75rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+    }
+    .navigation { flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: .15rem; padding-top: .5rem; }
+    .navigation a { padding: .65rem .75rem; font-size: .92rem; }
     .page { width: min(100% - 1.25rem, 600px); padding-top: 1.35rem; }
     .page-heading { align-items: flex-start; }
     .filters, .compact-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

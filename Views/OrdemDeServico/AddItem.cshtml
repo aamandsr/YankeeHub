@@ -17,7 +17,7 @@
 <form asp-action="AddItem" asp-route-id="@ordem.Id" method="post" class="form-panel">
     <input asp-for="OrdemDeServicoId" type="hidden" />
     <div asp-validation-summary="ModelOnly" class="validation"></div>
-    <label asp-for="Titulo">Título <span class="required">*</span></label>
+    <label asp-for="Titulo"><span>Título <span class="required">*</span></span></label>
     <input asp-for="Titulo" maxlength="100" />
     <span asp-validation-for="Titulo" class="validation"></span>
 

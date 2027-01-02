@@ -1,4 +1,23 @@
 (() => {
+    const navigation = document.querySelector("#main-navigation");
+    const navToggle = document.querySelector(".nav-toggle");
+
+    if (navigation && navToggle) {
+        const mobileNavigation = window.matchMedia("(max-width: 760px)");
+        const updateNavigation = () => {
+            navigation.hidden = mobileNavigation.matches && navToggle.getAttribute("aria-expanded") !== "true";
+        };
+
+        navToggle.addEventListener("click", () => {
+            const expanded = navToggle.getAttribute("aria-expanded") === "true";
+            navToggle.setAttribute("aria-expanded", String(!expanded));
+            updateNavigation();
+        });
+
+        mobileNavigation.addEventListener("change", updateNavigation);
+        updateNavigation();
+    }
+
     const normalize = (value) => value
         .toLocaleLowerCase("pt-BR")
         .normalize("NFD")
